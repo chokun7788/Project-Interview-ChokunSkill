@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Interview"
+  short_description: "Turn an idea into a detailed project brief through questions"
+  default_prompt: "Use $project-interview to interview me about my idea and prepare a project plan."
