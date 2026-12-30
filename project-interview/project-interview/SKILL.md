@@ -26,11 +26,15 @@ Use [discovery.md](references/discovery.md) as the coverage map. Build a practit
 
 ## Choice interface
 
-Use the host's native question tool when available and allowed in the current mode. Follow its schema and limits. Place previews in a short preceding message if labels are too small. Preserve built-in free text. A preselected recommendation, silence or elapsed time is never an answer.
+For every decision with meaningful alternatives, make the host's native question tool the first action that asks the question. A short recap or preview may precede the tool, but save the question and choices for the tool. In Codex, use the available question tool (such as `request_user_input` in Plan mode). Prefer any available native equivalent when that tool is unavailable. Follow the tool's actual availability, schema and limits. For a genuinely open-ended question, request free text.
 
-- One decision → single select. Multiple independent features → native multi-select only if supported. Otherwise ask separate yes/no decisions or present a numbered Markdown checklist with letter codes and accept replies like “A+C plus LINE”. Explain that plain Markdown may be static. Never claim a clickable control was rendered without using one.
-- If tools are unavailable, use the same choices inline and end the turn after the questions. If asynchronous, keep dependent work pending. Do not send another round before the user responds.
+- For a single decision, send 2–3 realistic choices with short labels and a recommendation tied to the user's stated goal. Use option descriptions for concrete previews and trade-offs when supported. Use the built-in free-text response if available. Do not add a duplicate “Other” option.
+- For independent features, use native multi-select when supported. A single-select control can instead ask separate include-or-defer questions. If the user wants to answer several at once and the control cannot accept that, offer a Markdown checklist with letter codes and accept replies like “A+C plus LINE”.
+- After a native question is accepted or waiting for input, stop asking and wait through the host's supported interaction. Do not post the same question in a final message or fall back merely because there is no answer yet. Never treat a preselected option, silence or elapsed time as an answer.
+- If the host exposes no usable native question tool, or the tool explicitly fails and there is no pending question, present the complete choices as labeled A/B/C options in chat with the same previews and recommendation. Invite the user to reply with a letter or their own idea, then end the turn and wait. A text checklist may be static.
 - For design decisions, show a wireframe, content sample or side-by-side user journey. For architecture, show components, counts, starting points and a sample request path. For business rules, show what happens in a boundary case.
+
+Example decision: The user wants to detect dents that staff miss on stainless steel cups. Ask “Which part should the first version inspect?” through the picker. Offer “Cup bottom only” (recommended because it targets the reported defect with one extra photo), “Entire cup” (more coverage with more views), and “Cup and lid” (requires separate lid examples). When the picker is unavailable, keep those three choices visible in chat.
 
 ## Save and resume
 
